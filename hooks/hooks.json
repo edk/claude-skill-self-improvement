@@ -1,5 +1,4 @@
 {
-  "description": "Self-improvement hooks for session introspection and learning",
   "hooks": {
     "SessionStart": [
       {
@@ -9,18 +8,6 @@
             "type": "command",
             "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/load-context.sh",
             "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "prompt",
-            "prompt": "Before ending, run a session retrospective to capture learnings. Use the retro-analyzer agent to analyze this session and write findings to .claude/retros/ and .claude/learnings/. Create necessary directories if they don't exist. Focus on: errors encountered, patterns used, preferences observed, improvements identified, useful scripts created, and ideas for new agents or skills. Keep learnings actionable and avoid duplicating existing learnings.",
-            "timeout": 120
           }
         ]
       }
